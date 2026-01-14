@@ -1144,7 +1144,10 @@ private function sendNewHotelNotification($hotel)
 {
     try {
         $projectId = 'menu-management-app-b220b'; 
-        $jsonPath = storage_path('app/firebase-auth.json');
+        // $jsonPath = storage_path('app/firebase-auth.json');
+        $jsonPath = file_exists(base_path('firebase-auth.json')) 
+            ? base_path('firebase-auth.json') 
+            : storage_path('app/firebase-auth.json');
 
         if (!file_exists($jsonPath)) return;
 
